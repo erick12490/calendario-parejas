@@ -20,13 +20,11 @@ en Supabase, ya que estaba almacenada directamente en la configuracion.
 ## Despliegue en Render
 
 1. Crea un Blueprint en Render desde este repositorio y la rama `main`.
-2. Configura `DB_PASSWORD` con la contrasena actual de Supabase en las variables
-   de entorno privadas del servicio.
-3. Espera a que termine el despliegue. Render mostrara la URL publica del sitio.
+2. Espera a que termine el despliegue. Render mostrara la URL publica del sitio.
 
-En Render, JPA usa el dialecto PostgreSQL y no actualiza el esquema. La
-aplicacion actual no tiene entidades ni repositorios; al agregar persistencia,
-configura una conexion PostgreSQL accesible desde Render y revisa estos ajustes.
+El Blueprint omite la conexion a la base de datos porque la aplicacion actual no
+tiene entidades ni repositorios. Al agregar persistencia, configura una conexion
+PostgreSQL accesible desde Render y revisa esta exclusion.
 
 El servicio usa el plan gratuito, que puede tardar un momento en despertar
 despues de un periodo sin visitas.
