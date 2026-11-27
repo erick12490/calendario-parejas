@@ -16,3 +16,13 @@ $env:DB_PASSWORD = "tu_contraseña"
 
 No guardes contrasenas en el repositorio. La credencial anterior debe rotarse
 en Supabase, ya que estaba almacenada directamente en la configuracion.
+
+## Despliegue en Render
+
+1. Crea un Blueprint en Render desde este repositorio y la rama `main`.
+2. Configura `DB_PASSWORD` con la contrasena actual de Supabase en las variables
+   de entorno privadas del servicio.
+3. Espera a que termine el despliegue. Render mostrara la URL publica del sitio.
+
+El servicio usa el plan gratuito, que puede tardar un momento en despertar
+despues de un periodo sin visitas.

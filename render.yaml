@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: calendario-parejas
+    runtime: docker
+    region: oregon
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: DB_PASSWORD
+        sync: false
