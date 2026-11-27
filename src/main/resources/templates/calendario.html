@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro calendario ❤️</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <span class="decoracion">✦ NUESTRO DICIEMBRE ✦</span>
+        <h1>24 días contigo</h1>
+        <p>24 pequeñas sorpresas para alguien muy especial.</p>
+    </header>
+
+    <main class="contenedor">
+
+        <div class="introduccion">
+            <h2>Nuestro calendario de amor ❤️</h2>
+            <p>Cada puerta guarda un pequeño detalle para ti.</p>
+        </div>
+
+        <section class="calendario" id="calendario"></section>
+
+        <footer>Hecho con amor, especialmente para ti ❤️</footer>
+
+        <p style="text-align:center; margin-top:25px;">
+            <a href="/" style="color:#f5d99b;">← Volver a la portada</a>
+        </p>
+
+    </main>
+
+    <div class="modal" id="modal">
+        <div class="modal-contenido">
+
+            <button class="cerrar" onclick="cerrarSorpresa()">×</button>
+
+            <span class="corazon">❤️</span>
+
+            <h2 id="titulo-sorpresa"></h2>
+            <p id="mensaje-sorpresa"></p>
+
+            <button class="boton-cerrar" onclick="cerrarSorpresa()">
+                Volver al calendario
+            </button>
+
+        </div>
+    </div>
+
+    <button class="boton-musica" id="boton-musica" type="button">
+        🎵 Activar música
+    </button>
+
+    <audio id="musica-fondo" loop preload="auto">
+        <source src="/audio/navidad.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="/js/music-player.js"></script>
+    <script src="/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 días contigo ❤️</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+    <main class="contenedor portada">
+
+        <div class="nieve" id="nieve"></div>
+
+        <span class="destello" style="top: 20%; left: 12%;">✦</span>
+        <span class="destello" style="top: 65%; right: 12%;">✧</span>
+        <span class="destello" style="bottom: 15%; left: 20%;">✦</span>
+
+        <div class="etiqueta">✦ UNA NAVIDAD ESPECIAL ✦</div>
+
+        <h1>24 días contigo</h1>
+
+        <p class="subtitulo">
+            Un diciembre lleno de recuerdos, sorpresas y mucho amor.
+        </p>
+
+        <div class="decoracion">🎄</div>
+
+        <p class="mensaje">
+            Cada día es una nueva oportunidad para recordarte
+            lo especial que eres para mí.
+        </p>
+
+        <div class="contador">
+            <p>Faltan para comenzar ❤️</p>
+            <h2 id="cuenta-regresiva">Cargando...</h2>
+        </div>
+
+        <a class="boton" href="/calendario">
+            Descubrir nuestras sorpresas ❤️
+        </a>
+
+        <p class="fecha">Diciembre · 2026</p>
+
+    </main>
+
+    <button class="boton-musica" id="boton-musica" type="button">
+        🎵 Activar música
+    </button>
+
+    <audio id="musica-fondo" loop preload="auto">
+        <source src="/audio/navidad.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function actualizarContador() {
+            const inicio = new Date("2026-12-01T00:00:00").getTime();
+            const ahora = new Date().getTime();
+            const diferencia = inicio - ahora;
+
+            const contador = document.getElementById("cuenta-regresiva");
+
+            if (diferencia <= 0) {
+                contador.textContent = "¡Nuestro Adviento ha comenzado! ❤️";
+                return;
+            }
+
+            const dias = Math.floor(diferencia / 86400000);
+            const horas = Math.floor((diferencia / 3600000) % 24);
+            const minutos = Math.floor((diferencia / 60000) % 60);
+            const segundos = Math.floor((diferencia / 1000) % 60);
+
+            contador.textContent =
+                `${dias} días · ${horas} h · ${minutos} min · ${segundos} s`;
+        }
+
+        actualizarContador();
+        setInterval(actualizarContador, 1000);
+    </script>
+
+    <script>
+        const nieve = document.getElementById("nieve");
+
+        for (let i = 0; i < 45; i++) {
+            const copo = document.createElement("span");
+
+            copo.className = "copo";
+            copo.textContent = "❄";
+            copo.style.left = Math.random() * 100 + "%";
+            copo.style.fontSize = (8 + Math.random() * 12) + "px";
+            copo.style.animationDuration = (5 + Math.random() * 10) + "s";
+            copo.style.animationDelay = Math.random() * 10 + "s";
+
+            nieve.appendChild(copo);
+        }
+    </script>
+
+    <script src="/js/music-player.js"></script>
+
+</body>
+</html>
