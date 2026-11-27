@@ -9,5 +9,9 @@ services:
     dockerContext: .
     healthCheckPath: /
     envVars:
+      - key: SPRING_JPA_DATABASE_PLATFORM
+        value: org.hibernate.dialect.PostgreSQLDialect
+      - key: SPRING_JPA_HIBERNATE_DDL_AUTO
+        value: none
       - key: DB_PASSWORD
         sync: false

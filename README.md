@@ -24,5 +24,9 @@ en Supabase, ya que estaba almacenada directamente en la configuracion.
    de entorno privadas del servicio.
 3. Espera a que termine el despliegue. Render mostrara la URL publica del sitio.
 
+En Render, JPA usa el dialecto PostgreSQL y no actualiza el esquema. La
+aplicacion actual no tiene entidades ni repositorios; al agregar persistencia,
+configura una conexion PostgreSQL accesible desde Render y revisa estos ajustes.
+
 El servicio usa el plan gratuito, que puede tardar un momento en despertar
 despues de un periodo sin visitas.
