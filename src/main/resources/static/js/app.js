@@ -66,8 +66,7 @@ function cerrarSorpresa() {
 const diasDesbloqueados = obtenerDiasDesbloqueados();
 
 if (calendario) {
-    calendario.innerHTML = "";
-    calendario.replaceChildren();
+    const fragmento = document.createDocumentFragment();
 
     sorpresas.forEach((sorpresa, indice) => {
         const numeroDia = indice + 1;
@@ -100,6 +99,11 @@ if (calendario) {
             });
         }
 
+        fragmento.appendChild(puerta);
+    });
+
+    calendario.replaceChildren(fragmento);
+}
         calendario.appendChild(puerta);
     });
 }
