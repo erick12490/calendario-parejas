@@ -67,6 +67,7 @@ const diasDesbloqueados = obtenerDiasDesbloqueados();
 
 if (calendario) {
     calendario.innerHTML = "";
+    calendario.replaceChildren();
 
     sorpresas.forEach((sorpresa, indice) => {
         const numeroDia = indice + 1;
