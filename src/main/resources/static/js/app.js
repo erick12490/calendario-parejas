@@ -26,7 +26,6 @@ const sorpresas = [
     { titulo: "Día 24 🎄❤️", mensaje: "Feliz Navidad. Mi deseo es que sigamos compartiendo momentos, creciendo y eligiéndonos cada día. Gracias por ser parte de mi vida." }
 ];
 
-
 const calendario = document.getElementById("calendario");
 
 function obtenerDiasDesbloqueados() {
@@ -38,7 +37,7 @@ function obtenerDiasDesbloqueados() {
         hoy.getDate()
     );
 
-    // El calendario comienza el 1 de diciembre de 2026
+    // Inicio: 1 de diciembre de 2026
     const fechaInicio = Date.UTC(2026, 11, 1);
 
     const diferencia = Math.floor(
@@ -48,9 +47,27 @@ function obtenerDiasDesbloqueados() {
     return Math.max(0, Math.min(24, diferencia + 1));
 }
 
+function abrirSorpresa(indice) {
+    const sorpresa = sorpresas[indice];
+
+    document.getElementById("titulo-sorpresa").textContent =
+        sorpresa.titulo;
+
+    document.getElementById("mensaje-sorpresa").textContent =
+        sorpresa.mensaje;
+
+    document.getElementById("modal").classList.add("activo");
+}
+
+function cerrarSorpresa() {
+    document.getElementById("modal").classList.remove("activo");
+}
+
 const diasDesbloqueados = obtenerDiasDesbloqueados();
 
 if (calendario) {
+    calendario.innerHTML = "";
+
     sorpresas.forEach((sorpresa, indice) => {
         const numeroDia = indice + 1;
         const desbloqueado = numeroDia <= diasDesbloqueados;
@@ -84,47 +101,4 @@ if (calendario) {
 
         calendario.appendChild(puerta);
     });
-}
-
-function abrirSorpresa(indice) {
-    const sorpresa = sorpresas[indice];
-
-    document.getElementById("titulo-sorpresa").textContent =
-        sorpresa.titulo;
-
-    document.getElementById("mensaje-sorpresa").textContent =
-        sorpresa.mensaje;
-
-    document.getElementById("modal").classList.add("activo");
-}
-
-function cerrarSorpresa() {
-    document.getElementById("modal").classList.remove("activo");
-}
-
-sorpresas.forEach((sorpresa, indice) => {
-    const puerta = document.createElement("button");
-    puerta.className = "dia";
-
-    puerta.innerHTML = `
-        <span class="icono-dia">🎁</span>
-        <span class="numero">${indice + 1}</span>
-        <small>DICIEMBRE</small>
-    `;
-
-    puerta.addEventListener("click", () => abrirSorpresa(indice));
-
-    calendario.appendChild(puerta);
-});
-
-function abrirSorpresa(indice) {
-    const sorpresa = sorpresas[indice];
-
-    document.getElementById("titulo-sorpresa").textContent = sorpresa.titulo;
-    document.getElementById("mensaje-sorpresa").textContent = sorpresa.mensaje;
-    document.getElementById("modal").classList.add("activo");
-}
-
-function cerrarSorpresa() {
-    document.getElementById("modal").classList.remove("activo");
 }
